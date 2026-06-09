@@ -1,0 +1,682 @@
+---
+// =====================================================================
+// SITE CONFIG — edit everything here. No need to touch the markup below.
+// =====================================================================
+const config = {
+  brand: 'Health and Habits',
+  practitioner: 'Anjana Ravi',
+  tagline: 'Small Habits. Big Transformation.',
+  // Alternate: "The best version of you is just a signature plan away."
+
+  ctaLabel: 'Consult Anjana',
+
+  // The CTA button + footer Instagram link both read from here.
+  links: {
+    booking: 'https://cal.com/anjana-ravi',         // TODO: replace with real Cal booking URL
+    instagram: 'https://instagram.com/anjanaravi',  // TODO: replace with real handle
+    instagramHandle: '@anjanaravi',                 // shown as link text
+  },
+
+  // Hero image (right side on desktop, hidden on small mobile to keep it light).
+  heroImage: {
+    src: 'https://images.pexels.com/photos/16744880/pexels-photo-16744880.jpeg',
+    alt: 'Fresh seasonal produce and herbs',
+  },
+
+  // Decorative image used in the Pricing section.
+  pricingImage: {
+    src: 'https://images.pexels.com/photos/4725744/pexels-photo-4725744.jpeg',
+    alt: 'Nutritionist preparing a personalised plan',
+  },
+
+  // Each testimonial is trimmed to its most concrete, specific line — not a
+  // generic "she's nice and friendly". Ordered as a quiet arc: first impression
+  // → fitting into real life → sustained coaching → long relationship → results.
+  testimonials: [
+    {
+      quote: 'She explained everything clearly. The whole process felt approachable from the start.',
+      author: 'Anee Velu',
+      sourceUrl: 'https://maps.app.goo.gl/tXRtXSgUEbHxXMBMA',
+    },
+    {
+      quote: 'The workouts themselves feel comfortable and genuinely fun.',
+      author: 'PJ',
+      sourceUrl: 'https://maps.app.goo.gl/LNL58qwWxuipzpi7A',
+    },
+    {
+      quote: 'She built a diet plan that actually fits around my work schedule — finally something I could stick to.',
+      author: 'Lancy Roy',
+      sourceUrl: 'https://maps.app.goo.gl/J3jAFJHY3dzjLk2H7',
+    },
+    {
+      quote: 'Patient, knowledgeable, and quick to clear every doubt — that’s what’s kept me consistent.',
+      author: 'Rutva Shah',
+      sourceUrl: 'https://maps.app.goo.gl/RTHrfW4NnnWF2iPF7',
+    },
+    {
+      quote: 'A plan that’s easy to follow, and a gym environment that actually feels comfortable for women.',
+      author: 'Mahanika Prathap',
+      sourceUrl: 'https://maps.app.goo.gl/fPxxj8nxqMUHTMsb6',
+    },
+    {
+      quote: 'Since day one she’s looked after me like a friend — guiding both my diet and my overall well-being.',
+      author: 'Minoral Asen',
+      sourceUrl: 'https://maps.app.goo.gl/EA7QkATwWKEqq32D6',
+    },
+    {
+      quote: 'No starving, no extreme restrictions — just balanced eating. I’ve lost weight sustainably and feel healthier, more energetic, and more confident.',
+      author: 'Gowsika Rajendran',
+      sourceUrl: 'https://maps.app.goo.gl/8TXNzokEGuwatcC77',
+    },
+  ],
+
+  features: [
+    {
+      title: 'Personalised Nutrition Plan',
+      body: 'Calories, macros, TDEE and BMR — all calculated for your body and your goals.',
+    },
+    {
+      title: 'Personalised Training Plan',
+      body: 'Gym or home. Beginner or advanced. Built around your equipment and schedule.',
+    },
+    {
+      title: 'Supplement Guidance',
+      body: 'Clear advice on what is worth buying — and what you can safely skip.',
+    },
+    {
+      title: 'Progress Review Every 2 Weeks',
+      body: 'We look at what is working, what is not, and adjust the plan together.',
+    },
+  ],
+
+  pricing: {
+    name: 'Signature Nutrition & Fitness Plan',
+    price: '₹4,999',
+    validity: 'Valid for 31 days from the date of delivery of plan.',
+    intro: 'If you are ready to stop feeling confused about what to eat, how to train, and what actually works for your body — this is for you.',
+    receiveHeading: "✨ What you'll receive",
+    receive: [
+      'A fully personalised nutrition plan designed around your goals, lifestyle, food preferences, and routine.',
+      'A customised workout plan tailored to your fitness level, schedule, and available equipment.',
+      'Supplement recommendations based on your individual needs.',
+      'Habits and lifestyle guidance to help you build sustainable results.',
+      'A complete road map with clear instructions so you know exactly what to do each day.',
+    ],
+    closing: [
+      'This isn’t a generic template copied and pasted for hundreds of people.',
+      'Every recommendation is thoughtfully designed to fit your body, your goals, and your lifestyle — making the process simple, realistic, and easy to follow.',
+      'Whether your goal is fat loss, muscle gain, improved energy, or simply feeling more confident in your own skin, you will receive a plan built specifically for you.',
+    ],
+    finalLine: 'Because lasting results come from a plan that fits your life — not from trying to fit your life around a plan. 🌿',
+  },
+
+  finalCta: {
+    heading: 'Ready to begin?',
+    body: 'One signature plan. Built around you. Delivered to your inbox.',
+  },
+};
+
+const year = 2026; // hard-coded; Astro builds are static
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`${config.brand} — personalised nutrition and training plans by ${config.practitioner}.`} />
+    <title>{config.brand} — {config.practitioner}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Lora:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ============================ HERO ============================ -->
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="hero__brand">{config.brand}</p>
+          <h1 class="hero__title">{config.tagline}</h1>
+          <p class="hero__by">by {config.practitioner}</p>
+          <a class="btn btn--primary" href={config.links.booking} target="_blank" rel="noopener">
+            {config.ctaLabel}
+          </a>
+        </div>
+        <div class="hero__media" aria-hidden="true">
+          <img src={config.heroImage.src} alt={config.heroImage.alt} loading="eager" />
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================= TESTIMONIALS ========================= -->
+    <section class="section section--cream" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <h2 id="testimonials-heading" class="section__heading">In their words</h2>
+        <div class="testimonials">
+          {config.testimonials.map((t) => (
+            <figure class="testimonial">
+              <blockquote>{t.quote}</blockquote>
+              {t.author && (
+                <figcaption>
+                  {t.sourceUrl ? (
+                    <a href={t.sourceUrl} target="_blank" rel="noopener" title="Read on Google">
+                      — {t.author}
+                    </a>
+                  ) : (
+                    <span>— {t.author}</span>
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= FEATURES =========================== -->
+    <section class="section" aria-labelledby="features-heading">
+      <div class="container">
+        <h2 id="features-heading" class="section__heading">What's included</h2>
+        <div class="features">
+          {config.features.map((f) => (
+            <article class="feature">
+              <h3 class="feature__title">{f.title}</h3>
+              <p class="feature__body">{f.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== PRICING =========================== -->
+    <section class="section section--cream" aria-labelledby="pricing-heading">
+      <div class="container">
+        <h2 id="pricing-heading" class="section__heading">{config.pricing.name}</h2>
+
+        <!-- TOP: price + intro + CTA on the left, image on the right.
+             This row is sized to fit comfortably above the fold. -->
+        <div class="pricing-hero">
+          <div class="pricing-hero__content">
+            <p class="pricing__price">{config.pricing.price}</p>
+            <p class="pricing__validity">{config.pricing.validity}</p>
+            <p class="pricing__intro">{config.pricing.intro}</p>
+            <a class="btn btn--primary" href={config.links.booking} target="_blank" rel="noopener">
+              {config.ctaLabel}
+            </a>
+          </div>
+          <div class="pricing-hero__media" aria-hidden="true">
+            <img src={config.pricingImage.src} alt={config.pricingImage.alt} loading="lazy" />
+          </div>
+        </div>
+
+        <!-- DETAILS: what's included + the narrative closing. -->
+        <div class="pricing-details">
+          <div class="pricing-receive">
+            <p class="pricing__receive-heading">{config.pricing.receiveHeading}</p>
+            <ul class="pricing__list">
+              {config.pricing.receive.map((item) => (
+                <li><span class="tick" aria-hidden="true">✅</span><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div class="pricing__closing">
+            {config.pricing.closing.map((p) => <p>{p}</p>)}
+            <p class="pricing__final">{config.pricing.finalLine}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================= -->
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="container cta__inner">
+        <h2 id="cta-heading" class="cta__heading">{config.finalCta.heading}</h2>
+        <p class="cta__body">{config.finalCta.body}</p>
+        <a class="btn btn--inverse" href={config.links.booking} target="_blank" rel="noopener">
+          {config.ctaLabel}
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================== FOOTER ============================ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">{config.brand}</p>
+        <a class="footer__social" href={config.links.instagram} target="_blank" rel="noopener">
+          Instagram · {config.links.instagramHandle}
+        </a>
+        <p class="footer__copy">© {year} {config.practitioner}. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <style is:global>
+      :root {
+        --sage-light: #c3cc9b;
+        --sage: #9ab17a;
+        --sage-deep: #5b7244;
+        --cream: #f4f0e2;
+        --bg: #fbf8f0;
+        --ink: #1f2a17;
+        --ink-soft: #34422a;
+        --rule: rgba(31, 42, 23, 0.14);
+        --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', 'Times', serif;
+        --radius: 14px;
+        --shadow-sm: 0 1px 3px rgba(31, 42, 23, 0.10);
+        --shadow-md: 0 10px 30px rgba(31, 42, 23, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      html { font-size: 18px; }
+      body {
+        font-family: var(--serif);
+        font-size: 22px;
+        line-height: 1.65;
+        color: var(--ink);
+        background: var(--bg);
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--sage-deep); }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-block;
+        font-family: 'Lora', Georgia, 'Times New Roman', serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        padding: 14px 32px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      .btn--primary {
+        background: var(--sage);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+      }
+      .btn--primary:hover {
+        background: var(--sage-deep);
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-md);
+      }
+      .btn--inverse {
+        background: #fff;
+        color: var(--sage-deep);
+      }
+      .btn--inverse:hover {
+        background: var(--cream);
+      }
+      .btn--full {
+        display: block;
+        text-align: center;
+        margin-top: 28px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(180deg, var(--cream) 0%, var(--bg) 100%);
+        padding: 80px 0 100px;
+      }
+      .hero__inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .hero__brand {
+        font-size: 1.1rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--sage-deep);
+        margin: 0 0 24px;
+      }
+      .hero__title {
+        font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+        line-height: 1.15;
+        font-weight: 600;
+        margin: 0 0 20px;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      .hero__by {
+        font-size: 1.2rem;
+        font-style: italic;
+        color: var(--ink);
+        margin: 0 0 36px;
+      }
+      .hero__media img {
+        border-radius: var(--radius);
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        box-shadow: var(--shadow-md);
+      }
+
+      /* ---------- Sections ---------- */
+      .section {
+        padding: 90px 0;
+      }
+      .section--cream {
+        background: var(--cream);
+      }
+      .section__heading {
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 600;
+        text-align: center;
+        margin: 0 0 56px;
+        color: var(--ink);
+        position: relative;
+      }
+      .section__heading::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: var(--sage);
+        margin: 18px auto 0;
+        border-radius: 2px;
+      }
+
+      /* ---------- Testimonials ---------- */
+      .testimonials {
+        columns: 2;
+        column-gap: 28px;
+      }
+      .testimonial {
+        background: #fff;
+        border-radius: var(--radius);
+        padding: 32px 32px 28px;
+        margin: 0 0 28px;
+        box-shadow: var(--shadow-sm);
+        break-inside: avoid;
+        border-top: 3px solid var(--sage-light);
+        text-align: center;
+      }
+      .testimonial blockquote {
+        margin: 0;
+        font-size: 1.2rem;
+        line-height: 1.55;
+        color: var(--ink);
+        font-style: italic;
+        font-weight: 500;
+      }
+      .testimonial figcaption {
+        margin-top: 16px;
+        font-style: normal;
+        font-weight: 600;
+        color: var(--sage-deep);
+        font-size: 1rem;
+      }
+      .testimonial figcaption a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px dotted var(--sage);
+        transition: color 120ms ease, border-color 120ms ease;
+      }
+      .testimonial figcaption a:hover {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+
+      /* ---------- Features ---------- */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+      }
+      .feature {
+        background: var(--cream);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        padding: 32px 26px;
+        text-align: left;
+      }
+      .feature__title {
+        font-size: 1.35rem;
+        font-weight: 600;
+        margin: 0 0 14px;
+        color: var(--sage-deep);
+      }
+      .feature__body {
+        margin: 0;
+        font-size: 1.02rem;
+        color: var(--ink);
+        line-height: 1.6;
+      }
+
+      /* ---------- Pricing ---------- */
+      .pricing-hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+        background: #fff;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        border-top: 5px solid var(--sage);
+        overflow: hidden;
+      }
+      .pricing-hero__content {
+        padding: 56px 48px;
+      }
+      .pricing-hero__media {
+        align-self: stretch;
+        height: 100%;
+        min-height: 380px;
+      }
+      .pricing-hero__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .pricing__price {
+        font-size: 3.4rem;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .pricing__validity {
+        font-size: 0.95rem;
+        color: var(--ink);
+        font-style: italic;
+        margin: 0 0 24px;
+      }
+      .pricing__intro {
+        font-size: 1.15rem;
+        line-height: 1.6;
+        color: var(--ink);
+        margin: 0 0 32px;
+        font-weight: 500;
+      }
+
+      .pricing-details {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: start;
+      }
+      .pricing__receive-heading {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--sage-deep);
+        margin: 0 0 18px;
+      }
+      .pricing__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .pricing__list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--rule);
+        font-size: 1.05rem;
+        line-height: 1.5;
+      }
+      .pricing__list li:last-child {
+        border-bottom: none;
+      }
+      .tick {
+        flex-shrink: 0;
+        line-height: 1.4;
+      }
+      .pricing__closing p {
+        margin: 0 0 14px;
+        color: var(--ink);
+        font-size: 1.05rem;
+        line-height: 1.65;
+      }
+      .pricing__final {
+        font-weight: 600;
+        color: var(--ink) !important;
+        font-style: italic;
+        font-size: 1.12rem !important;
+        margin-top: 18px !important;
+      }
+
+      /* ---------- Final CTA ---------- */
+      .cta {
+        background: var(--sage);
+        color: #fff;
+        padding: 80px 0;
+      }
+      .cta__inner {
+        text-align: center;
+      }
+      .cta__heading {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 600;
+        margin: 0 0 16px;
+      }
+      .cta__body {
+        font-size: 1.2rem;
+        margin: 0 0 36px;
+        opacity: 0.95;
+      }
+
+      /* ---------- Footer ---------- */
+      .footer {
+        background: var(--ink);
+        color: #e8efde;
+        padding: 48px 0;
+      }
+      .footer__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+      }
+      .footer__brand {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.04em;
+      }
+      .footer__social {
+        color: var(--sage-light);
+        text-decoration: none;
+        font-size: 1.05rem;
+      }
+      .footer__social:hover {
+        color: #fff;
+      }
+      .footer__copy {
+        font-size: 0.9rem;
+        opacity: 0.7;
+        margin: 8px 0 0;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .hero { padding: 56px 0 72px; }
+        .hero__inner {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hero__media { order: -1; }
+        .hero__media img { aspect-ratio: 16/10; }
+
+        .section { padding: 64px 0; }
+        .section__heading { margin-bottom: 40px; }
+
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pricing-hero {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .pricing-hero__media {
+          order: -1;
+          min-height: 0;
+          aspect-ratio: 16/10;
+        }
+        .pricing-hero__content { padding: 36px 28px; }
+
+        .pricing-details {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          margin-top: 40px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        html { font-size: 17px; }
+        body { font-size: 20px; }
+        .features { grid-template-columns: 1fr; }
+        .pricing__price { font-size: 2.4rem; }
+
+        /* Testimonials: horizontal swipe carousel on mobile.
+           Scroll-snap shows one card at a time with a peek of the next
+           so the swipe affordance is visible. Edge-to-edge so dragging
+           feels native. */
+        .testimonials {
+          columns: unset;
+          column-gap: normal;
+          display: flex;
+          gap: 16px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          scroll-padding-left: 24px;
+          margin: 0 -24px;
+          padding: 4px 24px 20px;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+        .testimonials::-webkit-scrollbar { display: none; }
+        .testimonial {
+          flex: 0 0 85%;
+          max-width: 360px;
+          margin: 0;
+          scroll-snap-align: start;
+          text-align: left;
+        }
+      }
+    </style>
+  </body>
+</html>
