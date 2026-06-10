@@ -92,22 +92,21 @@ const config = {
   pricing: {
     name: 'Signature Nutrition & Fitness Plan',
     price: '₹4,999',
-    validity: 'Valid for 31 days from the date of delivery of plan.',
-    intro: 'If you are ready to stop feeling confused about what to eat, how to train, and what actually works for your body — this is for you.',
+    validity: 'Valid for 31 days from the date of delivery.',
+    intro: 'For when you’re done guessing at what to eat, how to train, and what actually works.',
     receiveHeading: "✨ What you'll receive",
     receive: [
-      'A fully personalised nutrition plan designed around your goals, lifestyle, food preferences, and routine.',
-      'A customised workout plan tailored to your fitness level, schedule, and available equipment.',
-      'Supplement recommendations based on your individual needs.',
-      'Habits and lifestyle guidance to help you build sustainable results.',
-      'A complete road map with clear instructions so you know exactly what to do each day.',
+      'A personalised nutrition plan built around your goals, lifestyle, and food preferences.',
+      'A workout plan matched to your fitness level, schedule, and equipment.',
+      'Supplement recommendations for your individual needs.',
+      'Habits and lifestyle guidance for sustainable results.',
+      'A clear roadmap so you know exactly what to do each day.',
     ],
     closing: [
-      'This isn’t a generic template copied and pasted for hundreds of people.',
-      'Every recommendation is thoughtfully designed to fit your body, your goals, and your lifestyle — making the process simple, realistic, and easy to follow.',
-      'Whether your goal is fat loss, muscle gain, improved energy, or simply feeling more confident in your own skin, you will receive a plan built specifically for you.',
+      'No template. No copy-paste. Every recommendation is shaped around your body, your goals, and your lifestyle.',
+      'Fat loss, muscle gain, better energy, or simply feeling more at home in your skin — your plan is built for you.',
     ],
-    finalLine: 'Because lasting results come from a plan that fits your life — not from trying to fit your life around a plan. 🌿',
+    finalLine: 'Because lasting results come from a plan that fits your life — not the other way around. 🌿',
   },
 
   finalCta: {
@@ -397,18 +396,22 @@ const year = 2026; // hard-coded; Astro builds are static
 
       /* ---------- Testimonials ---------- */
       .testimonials {
-        columns: 2;
-        column-gap: 28px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      /* When the last row has a single leftover card, center it.
+         Fires for any count where total mod 3 === 1 (e.g. 4, 7, 10). */
+      .testimonial:nth-child(3n+1):last-child {
+        grid-column: 2 / 3;
       }
       .testimonial {
         background: #fff;
         border-radius: var(--radius);
-        padding: 32px 32px 28px;
-        margin: 0 0 28px;
+        padding: 28px 30px;
+        margin: 0;
         box-shadow: var(--shadow-sm);
-        break-inside: avoid;
-        border-top: 3px solid var(--sage-light);
-        text-align: center;
+        border-left: 3px solid var(--sage-light);
       }
       .testimonial blockquote {
         margin: 0;
@@ -626,6 +629,12 @@ const year = 2026; // hard-coded; Astro builds are static
         .features {
           grid-template-columns: repeat(2, 1fr);
         }
+
+        /* Drop testimonials to 2-col; reset the desktop orphan rule and
+           center a single trailing orphan in the 2-col bottom row. */
+        .testimonials { grid-template-columns: repeat(2, 1fr); }
+        .testimonial:nth-child(3n+1):last-child { grid-column: auto; }
+        .testimonial:nth-child(2n+1):last-child { grid-column: 1 / -1; justify-self: center; max-width: 480px; width: 100%; }
 
         .pricing-hero {
           grid-template-columns: 1fr;
